@@ -52,8 +52,8 @@ for how we use Git.
 Python 3.12 is recommended (ML libraries often lag the newest Python release).
 
 ```bash
-git clone https://github.com/adeilm/identification-de-matricule.git
-cd identification-de-matricule
+git clone https://github.com/yessineabdelmaksoud/tunisian-plate-recognition.git
+cd tunisian-plate-recognition
 python3.12 -m venv .venv && source .venv/bin/activate   # or: uv venv --python 3.12
 pip install -e ".[dev]"            # contract + tests only (fast)
 pip install -e ".[vehicle,plate,ui,dev]"  # everything: models, web app, tests
@@ -65,8 +65,8 @@ pytest -q
 First cell of every notebook:
 
 ```python
-!git clone -q https://github.com/adeilm/identification-de-matricule.git
-%cd identification-de-matricule
+!git clone -q https://github.com/yessineabdelmaksoud/tunisian-plate-recognition.git
+%cd tunisian-plate-recognition
 !pip install -q -e ".[vehicle]"   # or ".[plate]"
 ```
 
