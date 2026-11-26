@@ -13,8 +13,8 @@ dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
 # Student A
-vehicle = ["opencv-python>=4.9", "ultralytics>=8.3"]
-ui = ["opencv-python>=4.9", "streamlit>=1.40"]
+vehicle = ["opencv-python>=4.9", "ultralytics>=8.3", "lap>=0.5.12"]  # lap: ByteTrack tracking
+ui = ["opencv-python>=4.9", "fastapi>=0.115", "uvicorn>=0.32", "websockets>=13", "python-multipart>=0.0.18"]  # web app: python -m alpr.ui
 # Student B: Model 2 = YOLO (ultralytics), Model 3 = own CRNN in PyTorch (installed with ultralytics).
 plate = ["opencv-python>=4.9", "ultralytics>=8.3"]
 dev = ["pytest>=8"]

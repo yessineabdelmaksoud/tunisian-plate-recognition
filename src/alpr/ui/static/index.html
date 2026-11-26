@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tunisian plate reader</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Crect x='1' y='1' width='30' height='14' rx='3' fill='%230a0a0a' stroke='%23b9bcc0' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#image" aria-label="Tunisian plate reader, home">
+      <span class="brand-plate" aria-hidden="true"><span>123</span><span class="ar">تونس</span><span>4567</span></span>
+      <span class="brand-name">Tunisian plate reader</span>
+    </a>
+    <nav class="modes" aria-label="Mode">
+      <a href="#image" data-mode="image">Image</a>
+      <a href="#video" data-mode="video">Video</a>
+      <a href="#camera" data-mode="camera">Camera</a>
+      <a href="#results" data-mode="results">Results</a>
+    </nav>
+    <p class="device" id="device">Loading models</p>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <section class="viewer" id="viewer" aria-live="polite">
+      <div class="drop" id="drop">
+        <div class="drop-plate" aria-hidden="true"><span>000</span><span class="ar">تونس</span><span>0000</span></div>
+        <h1 class="drop-title" id="drop-title">Drop a photo or a video of a car</h1>
+        <p class="drop-help" id="drop-help">The reader finds each vehicle, then its plate, then reads the plate.</p>
+        <div class="drop-actions">
+          <label class="button primary">
+            <input type="file" id="file" accept="image/*,video/*" hidden>
+            Choose a file
+          </label>
+          <span class="samples" id="samples"></span>
+        </div>
+      </div>
+
+      <div class="view-bar" id="view-bar" hidden>
+        <div class="segmented" role="group" aria-label="What to show">
+          <button type="button" data-view="result" aria-pressed="true">Result</button>
+          <button type="button" data-view="ba" aria-pressed="false">Before and after</button>
+        </div>
+        <div class="segmented" id="ba-stages" role="group" aria-label="Which image" hidden>
+          <button type="button" data-stage="photo" aria-pressed="true">Photo</button>
+          <button type="button" data-stage="vehicle" aria-pressed="false">Vehicle</button>
+          <button type="button" data-stage="plate" aria-pressed="false">Plate</button>
+        </div>
+      </div>
+
+      <figure class="ba" id="ba" hidden>
+        <div class="ba-view" id="ba-view">
+          <img id="ba-before" alt="">
+          <img id="ba-after" alt="">
+          <span class="ba-tag before" id="ba-tag-before"></span>
+          <span class="ba-tag after" id="ba-tag-after"></span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <input type="range" id="ba-range" min="0" max="100" value="50" aria-label="Move the line between before and after">
+        </div>
+        <figcaption class="ba-note" id="ba-note"></figcaption>
+      </figure>
+
+      <figure class="frame" id="frame" hidden>
+        <img id="frame-img" alt="Photo with the vehicles and plates that were found">
+        <figcaption id="frame-caption"></figcaption>
+      </figure>
+
+      <div class="compare" id="compare" hidden>
+        <figure><img id="compare-off" alt="Result with every step off"><figcaption>Every step off</figcaption></figure>
+        <figure><img id="compare-on" alt="Result with your steps"><figcaption>Your steps</figcaption></figure>
+      </div>
+
+      <div class="live" id="live" hidden>
+        <img id="video-stream" alt="Video being processed">
+        <video id="camera-video" playsinline muted hidden></video>
+        <canvas id="camera-canvas" hidden></canvas>
+        <div class="progress" id="progress" hidden><span id="progress-bar"></span></div>
+        <div class="live-row">
+          <p class="live-status" id="live-status"></p>
+          <div class="live-actions">
+            <button class="button" id="stop" type="button" hidden>Stop</button>
+            <a class="button" id="download" hidden download>Download annotated video</a>
+            <button class="button primary" id="camera-start" type="button" hidden>Start camera</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+
+    <aside class="side">
+      <section class="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">Steps</h2>
+        <label class="switch"><input type="checkbox" data-setting="frame_enhance">
+          <span class="switch-text"><span>Clean up the photo</span><small>Less noise, balanced light and contrast, before looking for vehicles</small></span></label>
+        <label class="switch"><input type="checkbox" data-setting="vehicle_enhance">
+          <span class="switch-text"><span>Enhance each vehicle</span><small>Contrast and sharpening on the vehicle before looking for its plate</small></span></label>
+        <label class="switch"><input type="checkbox" data-setting="plate_deskew">
+          <span class="switch-text"><span>Straighten plates</span><small>Rotate tilted plates level before reading</small></span></label>
+        <label class="switch"><input type="checkbox" data-setting="plate_enhance">
+          <span class="switch-text"><span>Enhance plates</span><small>Denoise and sharpen the plate before reading</small></span></label>
+        <label class="select"><span>Vehicle detector</span>
+          <select data-setting="vehicle_model" id="vehicle-model"></select>
+          <small>Fine-tuned models find more small, far vehicles in traffic-camera video; the pretrained one is better on close-up and street photos.</small></label>
+        <label class="slider"><span>Vehicle confidence <output id="vehicle_conf_out"></output></span>
+          <input type="range" min="0.1" max="0.9" step="0.05" data-setting="vehicle_conf"></label>
+        <label class="slider"><span>Plate confidence <output id="plate_conf_out"></output></span>
+          <input type="range" min="0.1" max="0.9" step="0.05" data-setting="plate_conf"></label>
+        <label class="switch compare-switch"><input type="checkbox" id="compare-toggle">
+          <span class="switch-text"><span>Compare with every step off</span><small>Runs the same image twice, side by side</small></span></label>
+      </section>
+
+      <section class="readings" aria-labelledby="readings-title">
+        <h2 id="readings-title">Plates</h2>
+        <ol class="reading-list" id="readings"></ol>
+        <p class="empty" id="readings-empty">Readings appear here.</p>
+      </section>
+    </aside>
+
+    <section class="pipeline" id="pipeline" aria-labelledby="pipeline-title" hidden>
+      <h2 id="pipeline-title">How this vehicle was read</h2>
+      <ol class="pipeline-steps" id="pipeline-steps"></ol>
+      <p class="timings" id="timings"></p>
+    </section>
+  </main>
+
+  <main class="results" id="results" hidden>
+    <div class="results-inner" id="results-inner"><p class="empty">Loading measured results.</p></div>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
