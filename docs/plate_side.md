@@ -63,7 +63,7 @@ plates are out of scope for now: none appear in the labelled data.
 
 ## 3. Datasets
 
-All downloaded on 2026-11-17 into `data/raw/` (Git-ignored) with `scripts/plate/download_data.py`.
+All downloaded on 2026-11-17 into `data/raw/` (Git-ignored) with `scripts/download_data.py`.
 Public Kaggle datasets download without an account via the versioned URL.
 
 | Key | Source | Size | Licence | Used for |
@@ -211,7 +211,7 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 # or, for an NVIDIA GPU with a CUDA 13.2 driver (what was used here):
 # pip install torch==2.15.0+cu132 torchvision --index-url https://download.pytorch.org/whl/cu132
 pip install -e ".[plate,dev]"
-python scripts/plate/download_data.py
+python scripts/download_data.py
 python scripts/plate/build_plate_det_dataset.py
 python scripts/plate/train_plate_detector.py --epochs 100
 python scripts/plate/train_ocr.py --mode real

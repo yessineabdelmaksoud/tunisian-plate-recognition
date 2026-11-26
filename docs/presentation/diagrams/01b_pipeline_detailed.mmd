@@ -1,0 +1,16 @@
+flowchart TD
+    IN["Photo, video frame or webcam (BGR image)"]:::io --> F1["optional: bilateral filter + auto-gamma + CLAHE"]:::switch
+    F1 --> M1["MODEL 1 · YOLO11n · car, truck, bus, motorcycle"]:::model
+    M1 --> R1["vehicle crops · box + 4 % margin · original pixels"]:::data
+    R1 --> F2["optional: bilateral + CLAHE + sharpen"]:::switch
+    F2 --> M2["MODEL 2 · YOLO11n · license_plate inside the crop"]:::model
+    M2 --> R2["plate crop · box relative to the vehicle"]:::data
+    R2 --> F3["optional: deskew (Canny + Hough) · denoise + CLAHE + sharpen"]:::switch
+    F3 --> M3["MODEL 3 · CRNN + CTC · 32 × 128 gray → 117T3989"]:::model
+    M3 --> V["Tunisian validator → 117 TUN 3989 · valid / invalid / no text"]:::rule
+    V --> OUT["FrameResult: boxes, classes, crops, text, confidences, timings"]:::io
+    classDef model fill:#262B2F,stroke:#262B2F,color:#FFFFFF,font-weight:bold
+    classDef switch fill:#FFF6D6,stroke:#E8B90D,color:#262B2F
+    classDef data fill:#E3E5E0,stroke:#C7CBC4,color:#262B2F
+    classDef rule fill:#E8EEF6,stroke:#1E4F8C,color:#262B2F
+    classDef io fill:#F3F4F0,stroke:#262B2F,color:#262B2F

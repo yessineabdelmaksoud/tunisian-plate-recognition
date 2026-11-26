@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph L1["Presentation · browser"]
+      UI["index.html · app.js · app.css<br/>Image · Video · Camera · Results"]
+    end
+    subgraph L2["API · FastAPI, one Python process"]
+      A1["POST /api/image"]
+      A2["POST /api/video<br/>+ MJPEG stream + status"]
+      A3["WS /api/camera"]
+      A4["GET /api/results"]
+    end
+    subgraph L3["Inference · ALPRSystem"]
+      S["models loaded once<br/>one GPU lock"]
+      VM["vehicle/<br/>detector · preprocessing · tracker"]
+      PM["plate/<br/>detector · rectification ·<br/>enhancement · ocr · validator"]
+    end
+    EXP[("experiments/*.json")]
+    UI -- "HTTP · WebSocket · MJPEG" --> A1
+    UI --> A2
+    UI --> A3
+    UI --> A4
+    A1 --> S
+    A2 --> S
+    A3 --> S
+    S --> VM --> PM
+    A4 --> EXP

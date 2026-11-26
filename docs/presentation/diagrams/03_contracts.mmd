@@ -1,0 +1,31 @@
+classDiagram
+    direction LR
+    class VehicleROI {
+      vehicle_id : int
+      bbox : BBox  (frame pixels)
+      vehicle_class : car | truck | bus | motorcycle
+      confidence : float
+      crop : image (original)
+      enhanced_crop : image | None
+      track_id : int | None
+    }
+    class PlateResult {
+      vehicle_id : int
+      bbox : BBox  (vehicle-crop pixels)
+      detection_confidence : float
+      plate_crop : image
+      ocr_input : image
+      raw_text : str
+      text : str
+      status : valid | invalid_format | no_text
+      ocr_confidence : float
+    }
+    class FrameResult {
+      vehicles : list~VehicleROI~
+      plates : list~PlateResult~
+      timings_ms : dict
+      plate_bbox_in_frame(plate) BBox
+    }
+    VehicleROI --> PlateResult : recognize(vehicle)
+    FrameResult o-- VehicleROI
+    FrameResult o-- PlateResult

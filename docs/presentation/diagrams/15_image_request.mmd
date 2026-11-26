@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant B as Browser
+    participant A as FastAPI
+    participant S as ALPRSystem
+    B->>A: POST /api/image (photo + switches)
+    A->>S: run(frame, settings)
+    S->>S: clean up photo (if on)
+    S->>S: Model 1 → vehicle crops
+    S->>S: Model 2 → plate crops
+    S->>S: straighten / enhance (if on)
+    S->>S: Model 3 → text → validator
+    S-->>A: FrameResult + timings
+    A-->>B: JSON: annotated photo, crops, readings
+    Note over B: draws the 5-step strip and the plate list

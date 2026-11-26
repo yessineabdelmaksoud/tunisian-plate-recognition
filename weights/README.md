@@ -29,4 +29,6 @@ gh release download weights-v1 --dir weights/
 | `ocr_crnn_mixed_v1.pt` | Yessine (laptop RTX 4050) | Zindi recognition crops (Kaggle bechirbrahem) split by plate text, seed 42, + synthetic plates | Model 3, **default**; `experiments/ocr/crnn_mixed_v1.json` |
 | `ocr_crnn_real_v1.pt` | Yessine | same real split, no synthetic | Model 3 comparison |
 | `ocr_crnn_synth_v1.pt` | Yessine | synthetic plates only | Model 3 comparison |
-| `yolo11n.pt`, `yolo11s.pt` | Ultralytics (COCO) | https://github.com/ultralytics/assets/releases/tag/v8.3.0 | starting point for Model 2; YOLO11s makes the vehicle crops for the plate dataset |
+| `vehicle_yolo11n_v1.pt` | Yessine (laptop RTX 4050) | `data/processed/vehicle_det_v1`: UA-DETRAC traffic frames (classes from the YOLO11m teacher) + Open Images photos × 3, split by video | Model 1, traffic-heavy; `experiments/vehicle_det/comparison_v1.json` |
+| `vehicle_yolo11n_v2.pt` | Yessine (laptop RTX 4050) | same images, balanced: half the traffic frames, photos × 6 (`train_v2.txt`) | Model 1, balanced; same comparison file |
+| `yolo11n.pt`, `yolo11s.pt`, `yolo11m.pt` | Ultralytics (COCO) | https://github.com/ultralytics/assets/releases/tag/v8.3.0 | `yolo11n`: starting point for Models 1 and 2 and the "COCO-pretrained" baseline; `yolo11s`: makes the vehicle crops for the plate dataset; `yolo11m`: class teacher for UA-DETRAC |

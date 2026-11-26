@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph M1["Model 1"]
+      a["consecutive video frames<br/>are near-identical"] --> a2["split by VIDEO"]
+    end
+    subgraph M2["Model 2"]
+      b["19 duplicate photo pairs"] --> b2["split by DUPLICATE GROUP"]
+    end
+    subgraph M3["Model 3"]
+      c["one plate up to 10 photos"] --> c2["split by PLATE TEXT"]
+    end
+    a2 --> R["Test data never seen<br/>in training or model choice"]
+    b2 --> R
+    c2 --> R

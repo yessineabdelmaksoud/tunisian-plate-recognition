@@ -1,0 +1,17 @@
+flowchart LR
+    F["Frame t"]:::io --> M1["Model 1 + ByteTrack<br/>vehicle #12"]:::model
+    M1 --> P["Plate side<br/>read + confidences"]:::model
+    P --> G{"reading<br/>confidence ≥ 0.5?"}:::switch
+    G -- no --> X["ignored"]:::off
+    G -- yes --> W["weight = det conf × read conf<br/>× 2 if valid format"]:::rule
+    W --> B["Vote box of #12<br/>117 TUN 3989 : 4.1<br/>117 TUN 3988 : 0.9"]:::data
+    B --> C{"3+ reads and<br/>60 %+ of the weight?"}:::switch
+    C -- yes --> OK["confirmed:<br/>117 TUN 3989"]:::ok
+    C -- no --> WAIT["not confirmed yet"]:::off
+    classDef io fill:#F3F4F0,stroke:#262B2F,color:#262B2F
+    classDef model fill:#262B2F,stroke:#262B2F,color:#FFFFFF
+    classDef switch fill:#FFF6D6,stroke:#E8B90D,color:#262B2F
+    classDef rule fill:#E8EEF6,stroke:#1E4F8C,color:#262B2F
+    classDef data fill:#E3E5E0,stroke:#C7CBC4,color:#262B2F
+    classDef ok fill:#E3F1E8,stroke:#2F7A4A,color:#262B2F
+    classDef off fill:#F3F4F0,stroke:#C7CBC4,color:#5E656A,stroke-dasharray: 4 3

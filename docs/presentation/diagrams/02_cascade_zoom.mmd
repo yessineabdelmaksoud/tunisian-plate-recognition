@@ -1,0 +1,7 @@
+flowchart LR
+    A["Full photo<br/>3024 × 5376 px"]:::io -->|"Model 1"| B["Vehicle crop<br/>1215 × 836 px"]:::data
+    B -->|"Model 2"| C["Plate crop<br/>288 × 74 px"]:::data
+    C -->|"Model 3"| D["Characters<br/>130T9017"]:::data
+    D -->|"rules"| E["130 TUN 9017"]:::io
+    classDef data fill:#E3E5E0,stroke:#C7CBC4,color:#262B2F
+    classDef io fill:#262B2F,stroke:#262B2F,color:#FFFFFF,font-weight:bold

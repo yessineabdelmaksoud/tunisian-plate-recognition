@@ -1,0 +1,14 @@
+flowchart LR
+    I["Input<br/>1 × 32 × 128"]:::data --> C1["Conv 32 + pool<br/>32 × 16 × 64"]:::cnn
+    C1 --> C2["Conv 64 + pool<br/>64 × 8 × 32"]:::cnn
+    C2 --> C3["Conv 128 ×2 + pool(2,1)<br/>128 × 4 × 32"]:::cnn
+    C3 --> C4["Conv 256 ×2 + pool(2,1)<br/>256 × 2 × 32"]:::cnn
+    C4 --> C5["Conv (2×1)<br/>256 × 1 × 32"]:::cnn
+    C5 --> S["32 columns<br/>× 256 features"]:::data
+    S --> L["BiLSTM × 2<br/>128 per direction"]:::rnn
+    L --> H["Linear<br/>32 × 13 classes"]:::rnn
+    H --> O["CTC<br/>loss in training<br/>greedy decode at inference"]:::rule
+    classDef data fill:#E3E5E0,stroke:#C7CBC4,color:#262B2F
+    classDef cnn fill:#262B2F,stroke:#262B2F,color:#FFFFFF
+    classDef rnn fill:#1E4F8C,stroke:#1E4F8C,color:#FFFFFF
+    classDef rule fill:#FFF6D6,stroke:#E8B90D,color:#262B2F

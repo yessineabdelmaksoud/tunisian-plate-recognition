@@ -1,0 +1,15 @@
+flowchart LR
+    A["Plate crop<br/>any size, BGR"]:::data --> B{"Straighten?"}:::switch
+    B -- on --> C["Canny edges → Hough lines<br/>→ rotate (max ±20°)<br/>→ height 64 px"]:::cv
+    B -- off --> D
+    C --> D{"Enhance?"}:::switch
+    D -- on --> E["Bilateral denoise<br/>CLAHE contrast<br/>unsharp mask"]:::cv
+    D -- off --> F
+    E --> F["Gray, resize 32 × 128<br/>scale to −1…1"]:::cv
+    F --> G["CRNN"]:::model
+    X["Otsu binarization<br/>implemented, off:<br/>erases thin strokes"]:::off
+    classDef switch fill:#FFF6D6,stroke:#E8B90D,color:#262B2F
+    classDef cv fill:#FFFFFF,stroke:#5E656A,color:#262B2F
+    classDef data fill:#E3E5E0,stroke:#C7CBC4,color:#262B2F
+    classDef model fill:#262B2F,stroke:#262B2F,color:#FFFFFF,font-weight:bold
+    classDef off fill:#F3F4F0,stroke:#C7CBC4,color:#5E656A,stroke-dasharray: 4 3

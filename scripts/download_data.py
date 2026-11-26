@@ -1,10 +1,10 @@
-"""Download the public datasets used by the plate side into ``data/raw/<name>/``.
+"""Download the public datasets used by the project into ``data/raw/<name>/``.
 
 Public Kaggle datasets can be downloaded without an account through the versioned download URL,
 so no ``kaggle.json`` is needed. Versions are pinned so everyone gets the same files.
 
-Usage:  python scripts/plate/download_data.py            # all
-        python scripts/plate/download_data.py ocr_zindi  # one
+Usage:  python scripts/download_data.py            # all
+        python scripts/download_data.py ocr_zindi  # one
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 
 # key: (kaggle ref, version, folder, use)
@@ -26,6 +26,12 @@ DATASETS = {
                     "mohamedalitrabelsi_tunisiania-license-plate-detection", "Model 2: 28 photos, CVAT plate boxes"),
     "ocr_zindi": ("bechirbrahem/tunisian-licence-plates", 1,
                   "bechirbrahem_tunisian-licence-plates", "Model 3: 900 plate crops + text"),
+    "veh_traffic": ("yusufberksardoan/traffic-detection-project", 1,
+                    "yusufberksardoan_traffic-detection-project", "Model 1: traffic cameras, small/far vehicles"),
+    "veh_cars": ("abdallahwagih/cars-detection", 1,
+                 "abdallahwagih_cars-detection", "Model 1: Open Images vehicles, mostly near"),
+    "veh_detrac": ("nguynttthanh/ua-detrac-yolo", 1,
+                   "nguynttthanh_ua-detrac-yolo", "Model 1: UA-DETRAC traffic video, every 4th frame, 4.1 GB"),
 }
 
 
@@ -53,8 +59,11 @@ def download(ref: str, version: int, dest: Path, retries: int = 30) -> None:
     archive.unlink()
 
 
+REJECTED = {"veh_traffic"}  # inspected and not used (see data/README.md); download only if named
+
+
 def main() -> None:
-    keys = sys.argv[1:] or list(DATASETS)
+    keys = sys.argv[1:] or [k for k in DATASETS if k not in REJECTED]
     for key in keys:
         ref, version, folder, use = DATASETS[key]
         dest = RAW / folder

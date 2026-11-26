@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph FAR["Far, small vehicles"]
+      D1["UA-DETRAC<br/>traffic-camera video<br/>1 class: vehicle"]
+    end
+    subgraph NEAR["Near vehicles"]
+      O1["Open Images photos<br/>Car, Bus, Truck,<br/>Motorcycle, Ambulance"]
+    end
+    D1 --> T["Teacher YOLO11m<br/>gives each box a class<br/>(IoU ≥ 0.5; 86 % matched)"]:::rule
+    O1 --> N["Map names<br/>ambulance → car"]:::rule
+    T --> M["Merge: car, truck, bus, motorcycle"]:::data
+    N --> M
+    M --> S["Split by video<br/>40 test videos never seen"]:::rule
+    S --> V1["v1: 5,896 frames + photos × 3"]:::model
+    S --> V2["v2: 2,948 frames + photos × 6"]:::model
+    classDef rule fill:#E8EEF6,stroke:#1E4F8C,color:#262B2F
+    classDef data fill:#E3E5E0,stroke:#C7CBC4,color:#262B2F
+    classDef model fill:#262B2F,stroke:#262B2F,color:#FFFFFF,font-weight:bold
